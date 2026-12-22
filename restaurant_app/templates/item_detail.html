@@ -1,25 +1,62 @@
 {% extends "layout.html" %}
 
+{% block title %}{% if item %}{{ item.name }}{% else %}Dish Not Found{% endif %} — Tamizhi Kitchen{% endblock %}
+
 {% block content %}
-<h1 style="text-align: center; color: #c5a059; margin-top: 30px;">Restaurants serving {{ item.name }}</h1>
+<section class="page-section">
+    <div class="container container-narrow">
+        <a href="{{ url_for('menu') }}" class="back-link">&larr; Back to Menu</a>
 
-<div class="restaurant-list" style="max-width: 800px; margin: 0 auto; padding: 20px;">
-    {% for res in restaurants %}
-    <div style="border: 1px solid #ddd; padding: 20px; margin-bottom: 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-        <div>
-            <h2 style="margin: 0;">{{ res.name }}</h2>
-            <p style="margin: 5px 0;">Rating: <span style="background: green; color: white; padding: 2px 6px; border-radius: 4px;">{{ res.rating }} ★</span></p>
-            <p style="color: #666;">Delivery Time: {{ res.time }}</p>
+        {% if item %}
+        <div class="item-hero-card">
+            <img src="{{ url_for('static', filename='images/' + item.image_path) }}" alt="{{ item.name }}">
+            <div class="item-hero-body">
+                <span class="badge badge-category">{{ item.category }}</span>
+                <h1>{{ item.name }}</h1>
+                <p style="color: var(--text-secondary);">{{ item.description }}</p>
+                <div class="item-hero-price">&#8377;{{ item.price }}</div>
+            </div>
         </div>
-        
-        <!-- BUTTON-AI LINK-AH MATHIULLOM: Item name matrum Restaurant name-ai anupuroam -->
-        <a href="{{ url_for('place_order', item_name=item.name, res_name=res.name) }}" 
-           style="background: #c5a059; color: white; text-decoration: none; padding: 10px 20px; border-radius: 5px; font-weight: bold;">
-           Order Now
-        </a>
-    </div>
-    {% endfor %}
-</div>
 
-<p style="text-align: center;"><a href="{{ url_for('menu') }}">Back to Menu</a></p>
+        <div class="section-heading" style="margin-bottom: 1.25rem;">
+            <div>
+                <h2 style="font-size: 1.55rem;">Available Partner Kitchens</h2>
+                <p>Choose a restaurant below to proceed with your order.</p>
+            </div>
+        </div>
+
+        <div class="restaurant-list">
+            {% for res in restaurants %}
+            <div class="restaurant-row">
+                <div>
+                    <h3 style="font-family: var(--font-display); font-size: 1.3rem; color: var(--brand);">{{ res.name }}</h3>
+                    <div class="restaurant-row-meta">
+                        <span class="badge badge-rating">&#9733; {{ res.rating }}</span>
+                        <span>&#128337; {{ res.time }}</span>
+                        <span>&#128205; {{ res.location }}</span>
+                    </div>
+                </div>
+                <a href="{{ url_for('place_order', item_name=item.name, res_name=res.name) }}" class="btn btn-accent">
+                    Order Now
+                </a>
+            </div>
+            {% else %}
+            <div class="card empty-state">
+                <h3>No kitchens currently serving this item</h3>
+                <p>Please check back shortly or choose another dish from our menu.</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="status-card" style="margin-top: 2rem;">
+            <h1>Dish Not Found</h1>
+            <p>We couldn't find the menu item you requested. It may have been removed or the link is incorrect.</p>
+            <div class="status-actions">
+                <a href="{{ url_for('menu') }}" class="btn btn-primary">Browse Menu</a>
+                <a href="{{ url_for('home') }}" class="btn btn-outline">Go Home</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}

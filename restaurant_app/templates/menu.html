@@ -1,21 +1,65 @@
 {% extends "layout.html" %}
 
-{% block content %}
+{% block title %}Menu — Tamizhi Kitchen{% endblock %}
+
+{% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='menustyle.css') }}">
-<div class="menu-grid">
-    {% for item in items %}
-    <!-- Link-ah mathi irukkom: item_detail function-ku item.id-ya anupuvom -->
-    <a href="{{ url_for('item_detail', item_id=item.id) }}" style="text-decoration: none; color: inherit;">
-        <div class="menu-card" style="cursor: pointer;">
-            <img src="{{ url_for('static', filename='images/' + item.image_path) }}" 
-                 alt="{{ item.name }}" class="menu-image">
-            
-            <h3>{{ item.name }}</h3>
-            <p><strong>Category:</strong> {{ item.category }}</p>
-            <p>{{ item.description }}</p>
-            <span class="price-tag">${{ item.price }}</span>
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <div class="page-header">
+            <span class="eyebrow eyebrow-pill">Curated Selections</span>
+            <h1 class="page-title">Our Signature Menu</h1>
+            <p class="page-subtitle">Explore authentic South Indian classics and favorite comfort dishes. Select any item to choose a kitchen and order.</p>
         </div>
-    </a>
-    {% endfor %}
-</div>
+
+        <div class="menu-toolbar">
+            <div class="filter-pills" role="navigation" aria-label="Filter by category">
+                <a href="{{ url_for('menu', q=search_query if search_query else None) }}" class="filter-pill {% if not selected_category %}active{% endif %}">All Items</a>
+                {% for cat in categories %}
+                <a href="{{ url_for('menu', category=cat, q=search_query if search_query else None) }}" class="filter-pill {% if selected_category.lower() == cat.lower() %}active{% endif %}">{{ cat }}</a>
+                {% endfor %}
+            </div>
+
+            <form action="{{ url_for('menu') }}" method="GET" class="menu-search-form">
+                {% if selected_category %}
+                <input type="hidden" name="category" value="{{ selected_category }}">
+                {% endif %}
+                <input type="text" name="q" value="{{ search_query }}" placeholder="Search dishes..." aria-label="Search dishes">
+                <button type="submit" class="btn btn-primary btn-sm">Search</button>
+            </form>
+        </div>
+
+        {% if items %}
+        <div class="menu-grid">
+            {% for item in items %}
+            <a href="{{ url_for('item_detail', item_id=item.id) }}" class="menu-card">
+                <div class="menu-image-wrap">
+                    <img src="{{ url_for('static', filename='images/' + item.image_path) }}" alt="{{ item.name }}" class="menu-image">
+                    <span class="menu-image-badge">{{ item.category }}</span>
+                </div>
+                <div class="menu-card-body">
+                    <h3>{{ item.name }}</h3>
+                    <p class="menu-card-desc">{{ item.description }}</p>
+                    <div class="menu-card-footer">
+                        <span class="price-tag">&#8377;{{ item.price }}</span>
+                        <span class="menu-order-link">View Restaurants &rarr;</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card empty-state">
+            <h3>No dishes matched your search</h3>
+            <p>Try clearing your filter or searching for another item like Biryani or Dosa.</p>
+            <div style="margin-top: 1.25rem;">
+                <a href="{{ url_for('menu') }}" class="btn btn-outline">Reset Filters</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}

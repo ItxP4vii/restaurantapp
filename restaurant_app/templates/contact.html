@@ -1,18 +1,46 @@
 {% extends "layout.html" %}
+
+{% block title %}Contact Us — Tamizhi Kitchen{% endblock %}
+
 {% block content %}
-<div class="container">
-    <h1>Get in Touch</h1>
-    <div class="contact-info">
-        <h3>Location</h3>
-        <p>123 AA Building,CL Road,Vaniyambadi,TPT</p>
-        
-        <h3>Hours</h3>
-        <p>Mon - Fri: 11:00 AM - 10:00 PM</p>
-        <p>Sat - Sun: 09:00 AM - 11:00 PM</p>
-        
-        <h3>Email & Phone</h3>
-        <p>tamizhikitchen@gmail.com</p>
-        <p>(555) 123-4567</p>
+<section class="page-section">
+    <div class="container">
+        <div class="page-header">
+            <span class="eyebrow eyebrow-pill">Get in Touch</span>
+            <h1 class="page-title">We'd Love to Hear From You</h1>
+            <p class="page-subtitle">Questions about an order, a group reservation, or partnering with Tamizhi Kitchen? Reach out anytime.</p>
+        </div>
+
+        <div class="info-grid" style="margin-bottom: 3rem;">
+            <div class="info-card">
+                <span class="feature-icon" aria-hidden="true">&#128205;</span>
+                <h3>Visit Our Flagship</h3>
+                <p>123 AA Building, CL Road<br>Vaniyambadi, Tirupattur (TPT)<br>Tamil Nadu, India</p>
+            </div>
+            <div class="info-card">
+                <span class="feature-icon" aria-hidden="true">&#128337;</span>
+                <h3>Opening Hours</h3>
+                <p><strong>Monday – Friday:</strong><br>11:00 AM – 10:00 PM</p>
+                <p style="margin-top: 0.45rem;"><strong>Saturday – Sunday:</strong><br>9:00 AM – 11:00 PM</p>
+            </div>
+            <div class="info-card">
+                <span class="feature-icon" aria-hidden="true">&#9993;</span>
+                <h3>Email &amp; Phone</h3>
+                <p><strong>Email:</strong><br><a href="mailto:tamizhikitchen@gmail.com" style="color: var(--accent); font-weight: 600;">tamizhikitchen@gmail.com</a></p>
+                <p style="margin-top: 0.45rem;"><strong>Phone:</strong><br>(555) 123-4567</p>
+            </div>
+        </div>
+
+        <div class="cta-banner">
+            <div>
+                <h2>Ready to Order or Reserve?</h2>
+                <p>Browse our curated dishes for quick doorstep delivery or lock in a table at your favorite outlet.</p>
+            </div>
+            <div class="hero-cta-row">
+                <a href="{{ url_for('menu') }}" class="btn btn-accent">Order Food</a>
+                <a href="{{ url_for('select_restaurant') }}" class="btn btn-light">Book a Table</a>
+            </div>
+        </div>
     </div>
-</div>
+</section>
 {% endblock %}

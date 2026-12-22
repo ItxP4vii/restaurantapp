@@ -1,10 +1,47 @@
 {% extends "layout.html" %}
+
+{% block title %}Our Story — Tamizhi Kitchen{% endblock %}
+
 {% block content %}
-<div class="container">
-    <h1>Our Story</h1>
-    <p>Founded in 2018, Tamizhi Kitchen began as a small family bistro. Our mission is to bring people together through the universal language of delicious, well-prepared food.</p>
-    
-    <h2>The Atmosphere</h2>
-    <p>Our dining room is designed to be a cozy escape from the hustle and bustle of the city, featuring warm lighting and rustic decor.</p>
-</div>
+<section class="page-section">
+    <div class="container">
+        <div class="split-grid" style="margin-bottom: 4rem;">
+            <div>
+                <span class="eyebrow eyebrow-pill">Our Story</span>
+                <h1 class="page-title">Crafted With Tradition Since 2018</h1>
+                <p style="color: var(--text-secondary); font-size: 1.04rem; margin-bottom: 1.15rem;">
+                    Founded in 2018, Tamizhi Kitchen began as a small family bistro rooted in the timeless flavors of Tamil Nadu. Today, we bring people together through authentic, thoughtfully prepared dishes from trusted kitchens across the region.
+                </p>
+                <p style="color: var(--text-secondary); font-size: 1.04rem; margin-bottom: 1.75rem;">
+                    Whether you are ordering a comforting tiffin at home or reserving a table for a family celebration, our focus stays the same: warm hospitality, fresh ingredients, and unforgettable flavor.
+                </p>
+                <div class="hero-cta-row">
+                    <a href="{{ url_for('menu') }}" class="btn btn-primary">Explore Menu</a>
+                    <a href="{{ url_for('select_restaurant') }}" class="btn btn-outline">Book a Table</a>
+                </div>
+            </div>
+            <div>
+                <img src="{{ url_for('static', filename='images/hotel.jpg') }}" alt="Tamizhi Kitchen dining space" class="split-image">
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <span class="badge badge-category">Hospitality</span>
+                <h3>Warm Atmosphere</h3>
+                <p>Partner dining spaces designed as a welcoming retreat, pairing attentive service with rustic warmth and comfort.</p>
+            </div>
+            <div class="info-card">
+                <span class="badge badge-accent">Network</span>
+                <h3>{{ partner_count }} Partner Kitchens</h3>
+                <p>Carefully selected restaurants spanning Ambur, Vaniyambadi, Vellore, Ponneri, and Tirupattur.</p>
+            </div>
+            <div class="info-card">
+                <span class="badge badge-rating">Menu</span>
+                <h3>{{ total_items }} Signature Dishes</h3>
+                <p>From aromatic dum biryanis and crisp dosas to filter coffee and creamy desserts, prepared fresh every day.</p>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

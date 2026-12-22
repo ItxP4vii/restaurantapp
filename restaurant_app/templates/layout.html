@@ -2,28 +2,95 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Tamizhi Kitchen</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tamizhi Kitchen — Authentic South Indian Dining & Delivery{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="{{ url_for('static', filename='layoutstyle.css') }}">
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <nav>
-        <div class="logo">Tamizhi Kitchen</div>
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/menu">Menu</a></li>
-            <li><a href="/select_restaurant">Book a Table</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/contact">Contact</a></li>
-            <li><a href="/admin">Admin</a></li>
-        </ul>
-    </nav>
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-inner">
+            <a href="{{ url_for('home') }}" class="brand-logo">
+                <span class="brand-mark">T</span>
+                <span>Tamizhi <span class="brand-accent">Kitchen</span></span>
+            </a>
+
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+                    <li><a href="{{ url_for('menu') }}" class="{% if request.path.startswith('/menu') or request.path.startswith('/item') or request.path.startswith('/place_order') %}active{% endif %}">Menu</a></li>
+                    <li><a href="{{ url_for('select_restaurant') }}" class="{% if request.path.startswith('/select_restaurant') or request.path.startswith('/reservation') %}active{% endif %}">Restaurants</a></li>
+                    <li><a href="{{ url_for('about') }}" class="{% if request.path == '/about' %}active{% endif %}">About</a></li>
+                    <li><a href="{{ url_for('contact') }}" class="{% if request.path == '/contact' %}active{% endif %}">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="{{ url_for('admin_dashboard') }}" class="nav-admin-link {% if request.path.startswith('/admin') %}active{% endif %}">Admin</a>
+                <a href="{{ url_for('select_restaurant') }}" class="btn btn-primary btn-sm">Book a Table</a>
+            </div>
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleNav(this)">
+                &#9776;
+            </button>
+        </div>
+    </header>
 
     <main>
         {% block content %}{% endblock %}
     </main>
 
-    <footer>
-        <p>&copy; 2026 Tamizhi Kitchen. All rights reserved.</p>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Tamizhi <span>Kitchen</span></div>
+                    <p>Authentic South Indian culinary craft, thoughtfully curated from trusted local kitchens across Ambur, Vaniyambadi, Vellore, and Tirupattur.</p>
+                </div>
+
+                <div>
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('home') }}">Home</a></li>
+                        <li><a href="{{ url_for('menu') }}">Full Menu</a></li>
+                        <li><a href="{{ url_for('select_restaurant') }}">Book a Table</a></li>
+                        <li><a href="{{ url_for('about') }}">Our Story</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Management</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('admin_dashboard') }}">Admin Console</a></li>
+                        <li><a href="{{ url_for('admin_orders') }}">Order Logs</a></li>
+                        <li><a href="{{ url_for('admin_reservations') }}">Reservations</a></li>
+                        <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Visit &amp; Hours</h4>
+                    <p>123 AA Building, CL Road<br>Vaniyambadi, TPT</p>
+                    <p style="margin-top: 0.7rem;">Mon–Fri: 11:00 AM – 10:00 PM<br>Sat–Sun: 9:00 AM – 11:00 PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Tamizhi Kitchen. All rights reserved.</span>
+                <span>tamizhikitchen@gmail.com &middot; (555) 123-4567</span>
+            </div>
+        </div>
     </footer>
+
+    <script>
+        function toggleNav(btn) {
+            const header = document.getElementById('siteHeader');
+            const isOpen = header.classList.toggle('nav-open');
+            btn.setAttribute('aria-expanded', isOpen);
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>

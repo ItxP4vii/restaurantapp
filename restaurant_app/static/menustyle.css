@@ -1,44 +1,165 @@
-/* Menu Grid Configuration */
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    padding: 20px;
+/* ==========================================================================
+   Menu Page Styles — Extends layoutstyle.css tokens
+   ========================================================================== */
+
+.menu-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.25rem;
 }
 
-/* Card Design */
+.filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-pill {
+    padding: 0.5rem 1.05rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.86rem;
+    font-weight: 600;
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    transition: all var(--transition);
+}
+
+.filter-pill:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+}
+
+.filter-pill.active {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+}
+
+.menu-search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    padding: 0.3rem 0.3rem 0.3rem 1rem;
+    min-width: 260px;
+}
+
+.menu-search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: transparent;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+    gap: 1.6rem;
+}
+
 .menu-card {
-    background: #fff;
-    border-radius: 15px;
-    padding: 15px;
-    text-align: center;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    height: 100%;
 }
 
 .menu-card:hover {
-    transform: translateY(-5px); /* Hover pannum pothu mela thukkum */
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
 }
 
-/* Image Styling */
+.menu-image-wrap {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-subtle);
+}
+
 .menu-image {
     width: 100%;
-    height: 180px;
+    height: 205px;
     object-fit: cover;
-    border-radius: 10px;
+    transition: transform 0.45s ease;
 }
 
-/* Price Tag Styling */
+.menu-card:hover .menu-image {
+    transform: scale(1.05);
+}
+
+.menu-image-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--brand);
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.74rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-xs);
+}
+
+.menu-card-body {
+    padding: 1.3rem 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.menu-card-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    color: var(--brand);
+    margin-bottom: 0.35rem;
+}
+
+.menu-card-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.15rem;
+    flex: 1;
+}
+
+.menu-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--border);
+}
+
 .price-tag {
-    display: inline-block;
-    margin-top: 10px;
-    font-weight: bold;
-    color: #c5a059;
-    font-size: 1.2rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent);
 }
 
-/* Link underline-ai remove panna */
-a {
-    text-decoration: none;
-    color: inherit;
+.menu-order-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--brand);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.menu-card:hover .menu-order-link {
+    color: var(--accent);
 }
